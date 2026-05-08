@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Trabalho de Recuperação – Portal de Suporte Técnico e Diagnóstico</title>
+</head>
+<body id="topo">
+
+  <header>
+    <h1>Portal Avançado de Suporte Técnico e Diagnóstico de Sistemas</h1>
+    <p>Tiffany Carvalho 62 1</p>
+  </header>
+
+  <nav>
+    <h2>Menu de Navegação</h2>
+    <ul>
+      <li><a href="#diagnostico">Abertura de Chamado</a></li>
+      <li><a href="#infraestrutura">Infraestrutura de Rede</a></li>
+      <li><a href="#documentacao">Documentação e Logs</a></li>
+      <li><a href="#monitoramento">Monitoramento de Recursos</a></li>
+      <li><a href="#faq">FAQ Técnico</a></li>
+      <li><a href="#topologia">Topologia</a></li>
+    </ul>
+
+    <h3>Referências Externas</h3>
+    <ul>
+      <li><a href="https://developer.mozilla.org/pt-BR/docs/Web/HTML" target="_blank">MDN Web Docs</a></li>
+      <li><a href="https://www.w3.org/standards/" target="_blank">W3C</a></li>
+      <li><a href="https://ubuntu.com/server/docs" target="_blank">Documentação Oficial Ubuntu Server</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="diagnostico">
+      <h2>Formulário Técnico de Diagnóstico</h2>
+      <article>
+        <p>Utilize o formulário abaixo para registrar um novo problema técnico no sistema.</p>
+        <form action="#" method="post">
+          <fieldset>
+            <legend>Informações do Solicitante</legend>
+            <p>
+              <label for="nome">Nome do Usuário:</label>
+              <input type="text" id="nome" name="nome" required>
+            </p>
+            <p>
+              <label for="email">E-mail para Contato:</label>
+              <input type="email" id="email" name="email" required>
+            </p>
+          </fieldset>
+
+          <fieldset>
+            <legend>Detalhes Técnicos do Problema</legend>
+            <p>
+              <label for="ip">Endereço IP da Máquina:</label>
+              <input type="text" id="ip" name="ip" 
+                     pattern="^((25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(25[0-5]|2[0-4]\d|[01]?\d\d?)$" 
+                     placeholder="192.168.1.10" 
+                     title="Digite um IPv4 válido (ex: 172.16.0.5)" required>
+            </p>
+            <p>
+              <label for="data">Data da Ocorrência:</label>
+              <input type="date" id="data" name="data" required>
+            </p>
+            <p>
+              <label>Prioridade do Chamado:</label><br>
+              <input type="radio" id="baixa" name="prioridade" value="baixa">
+              <label for="baixa">Baixa</label>
+              <input type="radio" id="media" name="prioridade" value="media" checked>
+              <label for="media">Média</label>
+              <input type="radio" id="alta" name="prioridade" value="alta">
+              <label for="alta">Alta</label>
+            </p>
+            <p>
+              <label for="tipo_erro">Tipo de Problema:</label>
+              <select id="tipo_erro" name="tipo_erro">
+                <optgroup label="Hardware">
+                  <option value="periferico">Falha de Periférico</option>
+                  <option value="energia">Problema de Alimentação</option>
+                  <option value="armazenamento">Falha de Disco/SSD</option>
+                </optgroup>
+                <optgroup label="Software/Rede">
+                  <option value="conectividade">Sem Conexão de Rede</option>
+                  <option value="so">Erro de Sistema Operacional</option>
+                  <option value="aplicativo">Falha de Software Específico</option>
+                </optgroup>
+              </select>
+            </p>
+            <p>
+              <label for="sugestao_erro">Sugestão de Categoria de Erro:</label>
+              <input type="text" id="sugestao_erro" name="sugestao_erro" list="erros_comuns">
+              <datalist id="erros_comuns">
+                <option value="Kernel Panic"></option>
+                <option value="Blue Screen of Death (BSOD)"></option>
+                <option value="Timeout de Conexão"></option>
+                <option value="Conexão Recusada"></option>
+                <option value="Erro de Partição"></option>
+              </datalist>
+            </p>
+          </fieldset>
+
+          <p>
+            <button type="submit">Enviar Chamado</button>
+            <button type="reset">Limpar Dados</button>
+          </p>
+        </form>
+      </article>
+    </section>
+
+    <section id="infraestrutura">
+      <h2>Tabela de Controle de Infraestrutura e Chamados</h2>
+      <article>
+        <table border="1">
+          <caption>Monitoramento de Status de Chamados por Setor</caption>
+          <thead>
+            <tr>
+              <th>ID do Chamado</th>
+              <th>Setor</th>
+              <th>Prioridade</th>
+              <th>Responsável Técnico</th>
+              <th>Status Atual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#1024</td>
+              <td rowspan="2">TI / Servidores</td>
+              <td><mark>Crítica</mark></td>
+              <td>Eng. Jefferson</td>
+              <td>Em Atendimento</td>
+            </tr>
+            <tr>
+              <td>#1025</td>
+              <td>Média</td>
+              <td>Tec. Miguel</td>
+              <td>Aguardando Peças</td>
+            </tr>
+            <tr>
+              <td>#1028</td>
+              <td>RH / Administrativo</td>
+              <td>Baixa</td>
+              <td>Tec. Ana</td>
+              <td>Concluído</td>
+            </tr>
+            <tr>
+              <td>#1030</td>
+              <td colspan="3">Manutenção Preventiva Global da Rede</td>
+              <td>Agendado</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5">Relatório gerado automaticamente pelo Sistema de Gestão de Ativos.</td>
+            </tr>
+          </tfoot>
+        </table>
+      </article>
+    </section>
+
+    <section id="documentacao">
+      <h2>Documentação Técnica e Análise de Sistema</h2>
+      <article>
+        <h3>Procedimento de Verificação de Conectividade</h3>
+        <p>Para diagnosticar falhas de rede, utilize o comando abaixo:</p>
+        <pre><code>
+# Verificação de rota de rede
+ping -c 4 8.8.8.8
+traceroute google.com
+        </code></pre>
+        <p>Para interromper um processo travado no terminal, pressione <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+        <p>Saída esperada do sistema:</p>
+        <samp>64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=14.2 ms</samp>
+      </article>
+
+      <aside>
+        <h3>Glossário de Siglas</h3>
+        <ul>
+          <li><abbr title="Internet Protocol">IP</abbr>: Protocolo de identificação de rede.</li>
+          <li><abbr title="Dynamic Host Configuration Protocol">DHCP</abbr>: Servidor de atribuição automática de IPs.</li>
+          <li><abbr title="Domain Name System">DNS</abbr>: Resolução de nomes de domínio.</li>
+          <li><abbr title="Central Processing Unit">CPU</abbr>: Unidade Central de Processamento.</li>
+          <li><abbr title="Random Access Memory">RAM</abbr>: Memória de acesso aleatório.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="monitoramento">
+      <h2>Indicadores de Performance em Tempo Real</h2>
+      <article>
+        <p><strong>Carga da <abbr title="Central Processing Unit">CPU</abbr>:</strong></p>
+        <meter value="85" min="0" max="100" low="40" high="80" optimum="20">85%</meter>
+        <p><mark>ALERTA: Uso de CPU acima do limite recomendado!</mark></p>
+
+        <p><strong>Uso de <abbr title="Random Access Memory">RAM</abbr>:</strong></p>
+        <meter value="4" min="0" max="16">4GB de 16GB</meter>
+
+        <p><strong>Sincronização com o Servidor de Backup:</strong></p>
+        <progress value="75" max="100">75%</progress>
+      </article>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ — Perguntas Frequentes</h2>
+      <article>
+        <details>
+          <summary>Como resetar as configurações de rede no Linux?</summary>
+          <p>Execute o comando <kbd>sudo systemctl restart networking</kbd> no terminal.</p>
+        </details>
+        <details>
+          <summary>O que fazer em caso de erro "Conexão Recusada"?</summary>
+          <p>Verifique se o serviço (ex: Apache, SSH) está ativo e se a porta não está bloqueada pelo <abbr title="Firewall">FW</abbr>.</p>
+        </details>
+        <details>
+          <summary>Como verificar o endereço físico (MAC) da placa?</summary>
+          <p>Utilize o comando <kbd>ip link show</kbd> e procure pelo campo <code>link/ether</code>.</p>
+        </details>
+      </article>
+    </section>
+
+    <section id="topologia">
+      <h2>Topologia Lógica da Rede</h2>
+      <article>
+        <figure>
+          <img src="imagem.jpg" alt="Diagrama técnico mostrando a conexão entre o roteador de borda, o switch principal e os servidores de dados da empresa" width="600">
+          <figcaption>Figura 1: Representação da infraestrutura central da rede local.</figcaption>
+        </figure>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Portal de Suporte Técnico — Tiffany Carvalho — Turma 62 1</p>
+    <p>Documento atualizado em: <time datetime="2026-05-07">07 de Maio de 2026</time></p>
+    <p><a href="#topo">Voltar para o topo</a></p>
+  </footer>
+
+</body>
+</html>
